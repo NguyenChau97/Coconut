@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thống Kê Dừa Việt Nam - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        .bg-tech-green { background-color: #064e3b; }
+        .text-tech-green { color: #064e3b; }
+        #map { height: 400px; border-radius: 8px; }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <nav class="bg-tech-green p-4 text-white shadow-lg">
+        <h1 class="text-2xl font-bold text-center">Dashboard Diện Tích & Sản Lượng Dừa Việt Nam</h1>
+    </nav>
+
+    <main class="container mx-auto p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white p-4 rounded-lg shadow-md">
+            <h2 class="text-xl font-semibold mb-4 text-tech-green">Bản đồ phân bổ (Tượng trưng)</h2>
+            <div id="map"></div>
+        </div>
+
+        <div class="bg-white p-4 rounded-lg shadow-md">
+            <h2 class="text-xl font-semibold mb-4 text-tech-green">Sản lượng theo năm (Nghìn tấn)</h2>
+            <canvas id="coconutChart"></canvas>
+        </div>
+    </main>
+
+    <script>
+        // Khởi tạo bản đồ Leaflet
+        const map = L.map('map').setView([10.2, 106.3], 8); // Vị trí Bến Tre
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+        L.marker([10.24, 106.37]).addTo(map).bindPopup("Bến Tre: Thủ phủ dừa Việt Nam");
+
+        // Khởi tạo biểu đồ Chart.js
+        const ctx = document.getElementById('coconutChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['2021', '2022', '2023', '2024'],
+                datasets: [{
+                    label: 'Sản lượng (Nghìn tấn)',
+                    data: [1600, 1750, 1820, 1900],
+                    backgroundColor: '#10b981'
+                }]
+            }
+        });
+    </script>
+</body>
+</html>
